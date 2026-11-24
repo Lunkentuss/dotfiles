@@ -1,8 +1,5 @@
-[includeIf "gitdir:~/work/"]
+[include]
   path = ~/.gitconfig-work
 
 [includeIf "gitdir:~/oss/"]
   path = ~/.gitconfig-oss
-
-[include]
-  path = ~/.gitconfig-work
