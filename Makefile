@@ -22,7 +22,7 @@ nixos-rebuild-switch:
 # nix profile history --profile /nix/var/nix/profiles/system
 .PHONY: nixos-remove-old-generations
 nixos-remove-old-generations:
-	sudo nix profile wipe-history --profile /nix/var/nix/profiles/system --older-than 14d
+	sudo nix profile wipe-history --profile /nix/var/nix/profiles/system --older-than 2d
 	nix store gc
 
 .PHONY: vm-build
