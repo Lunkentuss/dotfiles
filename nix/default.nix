@@ -136,7 +136,7 @@ let
       [openbao []]
       [openssh []]
       [openssl []]
-      [opentofu []]
+      [unstable.opentofu []]
       [openvpn  []]
       [(python3.withPackages pythonPackages) []]
       [pandoc []]
