@@ -76,6 +76,8 @@
               ./nixos/modules/desktop/configuration.nix
               ./nixos/modules/virtualbox_host/configuration.nix
               (_: { hardware.nvidia.powerManagement.enable = true; })
+              # Needed since 26.11, which bumped to 600.
+              ({ config, ... }: { hardware.nvidia.package = config.boot.kernelPackages.nvidiaPackages.legacy_580; })
             ];
           };
           "nixos-work-vm" = {
