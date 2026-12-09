@@ -223,7 +223,7 @@ in {
   nix.registry.nixpkgs-unstable.flake = inputs.nixpkgs_unstable;
 
   boot = {
-    # kernelPackages = pkgs.linuxPackages_7_2;
+    kernelPackages = pkgs.linuxPackages_latest;
     binfmt.emulatedSystems = if isAarch64Linux then [ ] else [ "aarch64-linux" ];
     loader.systemd-boot.enable = true;
     loader.efi.canTouchEfiVariables = true;
