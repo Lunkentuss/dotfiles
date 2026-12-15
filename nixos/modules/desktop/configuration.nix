@@ -281,7 +281,20 @@ in {
   services.xserver.xkb.layout = "se";
   services.xserver.xkb.options = "eurosign:e,caps:escape";
 
-  virtualisation.docker.enable = true;
+  # Rootful docker is disabled on purpose. `docker` is a podman shim that
+  # talks to the rootless per-user podman socket.
+  virtualisation.docker.enable = false;
+  virtualisation.podman = {
+    enable = true;
+    # Provides a `docker` command that runs podman.
+    dockerCompat = true;
+    # Do not create the rootful /run/docker.sock.
+    dockerSocket.enable = false;
+  };
+  # Rootless podman API socket (docker-compose, docker SDKs, ...) per user.
+  systemd.user.sockets.podman.wantedBy = [ "sockets.target" ];
+  environment.sessionVariables.DOCKER_HOST =
+    "unix://$XDG_RUNTIME_DIR/podman/podman.sock";
 
   # Enable CUPS to print documents.
   services.printing.enable = true;
@@ -309,7 +322,7 @@ in {
 
   users.users.user = {
     isNormalUser = true;
-    extraGroups = [ "wheel" "audio" "docker" ];
+    extraGroups = [ "wheel" "audio" ];
     packages = packages;
     initialHashedPassword = emptyHashedPassword;
   };
