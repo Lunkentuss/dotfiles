@@ -13,11 +13,15 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     flake-utils.url = "github:numtide/flake-utils";
+    artitux = {
+      url = "github:Lunkentuss/artitux-nixos";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = inputs@{ self, nixpkgs, nixpkgs_unstable, nixpkgs_22_05
     , home-manager, stylix, nixvim, nixos-hardware, nixos-generators
-    , flake-utils }:
+    , flake-utils, artitux }:
     let
       allPackages = (system:
         with import nixpkgs { inherit system; };
@@ -75,6 +79,8 @@
               nixos-hardware.nixosModules.dell-xps-15-9520-nvidia
               ./nixos/modules/desktop/configuration.nix
               ./nixos/modules/virtualbox_host/configuration.nix
+              artitux.nixosModules.default
+              (_: { programs.artitux.enable = true; })
               (_: { hardware.nvidia.powerManagement.enable = true; })
             ];
           };
